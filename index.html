@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世界这本书你翻到了第几页 - 旅行记录APP</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-globe-americas text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">世界这本书</h1>
+                        <p class="text-xs text-gray-500">你翻到了第几页</p>
+                    </div>
+                </div>
+
+                <!-- 桌面导航 -->
+                <div class="hidden md:flex space-x-2">
+                    <a href="#" class="nav-link px-4 py-2 rounded-lg" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt mr-2"></i>仪表盘
+                    </a>
+                    <a href="#" class="nav-link px-4 py-2 rounded-lg" data-page="map">
+                        <i class="fas fa-map-marked-alt mr-2"></i>世界地图
+                    </a>
+                    <a href="#" class="nav-link px-4 py-2 rounded-lg" data-page="plan">
+                        <i class="fas fa-route mr-2"></i>旅行规划
+                    </a>
+                    <a href="#" class="nav-link px-4 py-2 rounded-lg" data-page="tickets">
+                        <i class="fas fa-ticket-alt mr-2"></i>票务比价
+                    </a>
+                    <a href="#" class="nav-link px-4 py-2 rounded-lg" data-page="food">
+                        <i class="fas fa-utensils mr-2"></i>美食发现
+                    </a>
+                </div>
+
+                <!-- 用户菜单 -->
+                <div class="flex items-center">
+                    <div class="relative">
+                        <button id="user-menu" class="flex items-center space-x-2 focus:outline-none">
+                            <div class="w-8 h-8 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full flex items-center justify-center">
+                                <span class="text-white font-bold">我</span>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-600"></i>
+                        </button>
+                        <!-- 下拉菜单 -->
+                        <div id="dropdown-menu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100" data-page="profile">
+                                <i class="fas fa-user mr-2"></i>个人中心
+                            </a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100" data-page="settings">
+                                <i class="fas fa-cog mr-2"></i>设置
+                            </a>
+                            <hr class="my-2">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-sign-out-alt mr-2"></i>退出登录
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 移动端菜单按钮 -->
+                <button id="mobile-menu-btn" class="md:hidden">
+                    <i class="fas fa-bars text-2xl text-gray-700"></i>
+                </button>
+            </div>
+
+            <!-- 移动端导航 -->
+            <div id="mobile-menu" class="hidden md:hidden py-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="#" class="nav-link px-4 py-3 rounded-lg" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt mr-3"></i>仪表盘
+                    </a>
+                    <a href="#" class="nav-link px-4 py-3 rounded-lg" data-page="map">
+                        <i class="fas fa-map-marked-alt mr-3"></i>世界地图
+                    </a>
+                    <a href="#" class="nav-link px-4 py-3 rounded-lg" data-page="plan">
+                        <i class="fas fa-route mr-3"></i>旅行规划
+                    </a>
+                    <a href="#" class="nav-link px-4 py-3 rounded-lg" data-page="tickets">
+                        <i class="fas fa-ticket-alt mr-3"></i>票务比价
+                    </a>
+                    <a href="#" class="nav-link px-4 py-3 rounded-lg" data-page="food">
+                        <i class="fas fa-utensils mr-3"></i>美食发现
+                    </a>
+                    <hr class="my-2">
+                    <a href="#" class="nav-link px-4 py-3 rounded-lg" data-page="profile">
+                        <i class="fas fa-user mr-3"></i>个人中心
+                    </a>
+                    <a href="#" class="nav-link px-4 py-3 rounded-lg" data-page="settings">
+                        <i class="fas fa-cog mr-3"></i>设置
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- 仪表盘页面 (默认显示) -->
+        <div id="dashboard-page" class="page-content active">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">欢迎回来，旅行者！</h2>
+                <p class="text-gray-600 mt-2">继续记录你的旅行故事，探索未知的世界</p>
+            </div>
+
+            <!-- 统计卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="stat-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-globe-asia text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm">已访问国家</p>
+                            <p class="text-2xl font-bold text-gray-800">12</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-city text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm">已访问城市</p>
+                            <p class="text-2xl font-bold text-gray-800">47</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-camera text-purple-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm">旅行照片</p>
+                            <p class="text-2xl font-bold text-gray-800">1,248</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-plane text-yellow-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-sm">未来行程</p>
+                            <p class="text-2xl font-bold text-gray-800">3</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快速操作 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">快速操作</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="bg-blue-50 hover:bg-blue-100 text-blue-700 font-medium py-4 rounded-lg flex flex-col items-center justify-center">
+                            <i class="fas fa-plus-circle text-2xl mb-2"></i>
+                            <span>添加新旅程</span>
+                        </button>
+                        <button class="bg-green-50 hover:bg-green-100 text-green-700 font-medium py-4 rounded-lg flex flex-col items-center justify-center">
+                            <i class="fas fa-map-marked-alt text-2xl mb-2"></i>
+                            <span>查看地图</span>
+                        </button>
+                        <button class="bg-purple-50 hover:bg-purple-100 text-purple-700 font-medium py-4 rounded-lg flex flex-col items-center justify-center">
+                            <i class="fas fa-route text-2xl mb-2"></i>
+                            <span>规划行程</span>
+                        </button>
+                        <button class="bg-yellow-50 hover:bg-yellow-100 text-yellow-700 font-medium py-4 rounded-lg flex flex-col items-center justify-center">
+                            <i class="fas fa-utensils text-2xl mb-2"></i>
+                            <span>发现美食</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">最近旅程</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center border-b pb-4">
+                            <div class="w-16 h-16 bg-gradient-to-r from-blue-400 to-teal-300 rounded-lg mr-4"></div>
+                            <div>
+                                <h4 class="font-medium text-gray-800">日本东京之旅</h4>
+                                <p class="text-sm text-gray-500">2024年3月 • 7天</p>
+                                <div class="flex mt-1">
+                                    <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-2">美食</span>
+                                    <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">购物</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-gradient-to-r from-red-400 to-orange-300 rounded-lg mr-4"></div>
+                            <div>
+                                <h4 class="font-medium text-gray-800">意大利罗马文化探索</h4>
+                                <p class="text-sm text-gray-500">2023年10月 • 5天</p>
+                                <div class="flex mt-1">
+                                    <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded mr-2">历史</span>
+                                    <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">艺术</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 世界地图页面 -->
+        <div id="map-page" class="page-content">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">世界地图</h2>
+                <p class="text-gray-600 mt-2">探索你去过的地方和未来的目的地</p>
+            </div>
+
+            <!-- 地图容器 -->
+            <div class="map-container flex items-center justify-center mb-8">
+                <div class="text-center text-white">
+                    <i class="fas fa-map text-5xl mb-4 opacity-80"></i>
+                    <h3 class="text-2xl font-bold mb-2">交互式世界地图</h3>
+                    <p class="opacity-90">点击国家/城市查看详细信息</p>
+                    <p class="text-sm opacity-80 mt-2">(实际开发中将集成Leaflet/Mapbox地图)</p>
+                </div>
+            </div>
+
+            <!-- 地图控制 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">地图筛选</h3>
+                <div class="flex flex-wrap gap-4">
+                    <button class="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg font-medium">已访问</button>
+                    <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-medium">计划访问</button>
+                    <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-medium">收藏地点</button>
+                    <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-medium">按时间筛选</button>
+                    <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-medium">按类型筛选</button>
+                </div>
+            </div>
+
+            <!-- 地点列表 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-800">最近添加的地点</h3>
+                    <button class="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700">
+                        <i class="fas fa-plus mr-2"></i>添加新地点
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead>
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">地点</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">类型</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">访问时间</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">照片</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-4 py-4">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 bg-gradient-to-r from-blue-400 to-teal-300 rounded-lg mr-3"></div>
+                                        <div>
+                                            <p class="font-medium text-gray-800">东京塔</p>
+                                            <p class="text-sm text-gray-500">日本, 东京</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">景点</span>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <p class="text-gray-800">2024-03-15</p>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <p class="text-gray-800">24张</p>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <button class="text-blue-600 hover:text-blue-800 mr-3">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="text-green-600 hover:text-green-800">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-4">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 bg-gradient-to-r from-red-400 to-orange-300 rounded-lg mr-3"></div>
+                                        <div>
+                                            <p class="font-medium text-gray-800">寿司大</p>
+                                            <p class="text-sm text-gray-500">日本, 东京</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <span class="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">美食</span>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <p class="text-gray-800">2024-03-16</p>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <p class="text-gray-800">8张</p>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <button class="text-blue-600 hover:text-blue-800 mr-3">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="text-green-600 hover:text-green-800">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 旅行规划页面 -->
+        <div id="plan-page" class="page-content">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">AI旅行规划</h2>
+                <p class="text-gray-600 mt-2">让AI帮你规划完美的旅行行程</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- 左侧：行程生成表单 -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">创建新行程</h3>
+
+                        <form id="plan-form">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">目的地</label>
+                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="例如：日本东京">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">旅行天数</label>
+                                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                        <option>3天</option>
+                                        <option>5天</option>
+                                        <option selected>7天</option>
+                                        <option>10天</option>
+                                        <option>14天</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">预算范围</label>
+                                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                        <option>经济型 (¥5,000以下)</option>
+                                        <option selected>舒适型 (¥5,000-¥15,000)</option>
+                                        <option>豪华型 (¥15,000以上)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">旅行时间</label>
+                                    <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">旅行兴趣</label>
+                                <div class="flex flex-wrap gap-3">
+                                    <label class="inline-flex items-center">
+                                        <input type="checkbox" class="rounded text-blue-600" checked>
+                                        <span class="ml-2 text-gray-700">美食探索</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="checkbox" class="rounded text-blue-600" checked>
+                                        <span class="ml-2 text-gray-700">历史文化</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="checkbox" class="rounded text-blue-600">
+                                        <span class="ml-2 text-gray-700">自然风光</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="checkbox" class="rounded text-blue-600">
+                                        <span class="ml-2 text-gray-700">购物娱乐</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="checkbox" class="rounded text-blue-600">
+                                        <span class="ml-2 text-gray-700">冒险运动</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="button" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium py-4 rounded-lg hover:opacity-90 flex items-center justify-center">
+                                <i class="fas fa-robot mr-3"></i>
+                                <span>AI智能生成行程</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- AI生成的行程示例 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold text-gray-800">AI推荐行程</h3>
+                            <div class="flex space-x-2">
+                                <button class="px-4 py-2 border border-gray-300 rounded-lg font-medium text-gray-700 hover:bg-gray-50">保存</button>
+                                <button class="px-4 py-2 border border-gray-300 rounded-lg font-medium text-gray-700 hover:bg-gray-50">导出</button>
+                                <button class="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700">重新生成</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <!-- 第一天 -->
+                            <div class="border-l-4 border-blue-500 pl-4 py-2">
+                                <h4 class="font-bold text-gray-800 text-lg mb-2">第一天：抵达东京</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                                            <i class="fas fa-plane text-blue-600 text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-gray-800">成田机场抵达</p>
+                                            <p class="text-sm text-gray-600">14:00 - 办理入境手续，领取行李</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                                            <i class="fas fa-train text-green-600 text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-gray-800">前往酒店</p>
+                                            <p class="text-sm text-gray-600">15:30 - 乘坐成田特快前往东京站</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 第二天 -->
+                            <div class="border-l-4 border-green-500 pl-4 py-2">
+                                <h4 class="font-bold text-gray-800 text-lg mb-2">第二天：东京经典游</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                                            <i class="fas fa-landmark text-yellow-600 text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-gray-800">浅草寺</p>
+                                            <p class="text-sm text-gray-600">09:00 - 参观东京最古老的寺庙</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-3 mt-1">
+                                            <i class="fas fa-tower text-purple-600 text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-gray-800">东京塔</p>
+                                            <p class="text-sm text-gray-600">14:00 - 登上东京塔观景台</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：旅行小贴士和推荐 -->
+                <div>
+                    <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">旅行小贴士</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-lightbulb text-yellow-500 mt-1 mr-3"></i>
+                                <span class="text-gray-700">提前预订热门景点门票可以节省排队时间</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-lightbulb text-yellow-500 mt-1 mr-3"></i>
+                                <span class="text-gray-700">下载当地交通APP方便出行</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-lightbulb text-yellow-500 mt-1 mr-3"></i>
+                                <span class="text-gray-700">学习几句基本的当地语言表达</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">主题推荐</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg">
+                                <h4 class="font-bold text-gray-800 mb-1">东京美食之旅</h4>
+                                <p class="text-sm text-gray-600">探索寿司、拉面、天妇罗等日式美食</p>
+                            </div>
+                            <div class="p-4 bg-gradient-to-r from-green-50 to-teal-50 rounded-lg">
+                                <h4 class="font-bold text-gray-800 mb-1">京都文化体验</h4>
+                                <p class="text-sm text-gray-600">传统寺庙、和服体验、茶道文化</p>
+                            </div>
+                            <div class="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg">
+                                <h4 class="font-bold text-gray-800 mb-1">大阪购物娱乐</h4>
+                                <p class="text-sm text-gray-600">购物中心、主题公园、夜生活</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 票务比价页面 -->
+        <div id="tickets-page" class="page-content">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">票务比价</h2>
+                <p class="text-gray-600 mt-2">比较多个平台的机票、酒店和景点门票价格</p>
+            </div>
+
+            <!-- 搜索栏 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">出发地</label>
+                        <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg" placeholder="城市或机场">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">目的地</label>
+                        <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg" placeholder="城市或机场">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">日期</label>
+                        <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+                    </div>
+                    <div class="flex items-end">
+                        <button class="w-full bg-blue-600 text-white font-medium py-3 rounded-lg hover:bg-blue-700">
+                            <i class="fas fa-search mr-2"></i>搜索
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 票务类别 -->
+            <div class="mb-8">
+                <div class="flex space-x-4 border-b border-gray-200">
+                    <button class="px-6 py-3 border-b-2 border-blue-600 text-blue-600 font-medium">机票</button>
+                    <button class="px-6 py-3 text-gray-600 font-medium hover:text-blue-600">酒店</button>
+                    <button class="px-6 py-3 text-gray-600 font-medium hover:text-blue-600">景点门票</button>
+                    <button class="px-6 py-3 text-gray-600 font-medium hover:text-blue-600">租车</button>
+                </div>
+            </div>
+
+            <!-- 机票比价结果 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-6">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">机票比价结果</h3>
+
+                    <div class="space-y-4">
+                        <!-- 航班1 -->
+                        <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gradient-to-r from-blue-400 to-teal-300 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-plane text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">中国东方航空</p>
+                                    <p class="text-sm text-gray-500">MU523 • 直飞 • 经济舱</p>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-gray-500 text-sm">起飞时间</p>
+                                <p class="font-medium text-gray-800">08:30</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-gray-500 text-sm">飞行时长</p>
+                                <p class="font-medium text-gray-800">3h 45m</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-gray-500 text-sm">价格</p>
+                                <p class="font-bold text-gray-800 text-xl">¥2,480</p>
+                            </div>
+                            <div>
+                                <button class="px-6 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700">预订</button>
+                            </div>
+                        </div>
+
+                        <!-- 航班2 -->
+                        <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gradient-to-r from-red-400 to-orange-300 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-plane text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">日本航空</p>
+                                    <p class="text-sm text-gray-500">JL872 • 直飞 • 经济舱</p>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-gray-500 text-sm">起飞时间</p>
+                                <p class="font-medium text-gray-800">14:20</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-gray-500 text-sm">飞行时长</p>
+                                <p class="font-medium text-gray-800">3h 30m</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-gray-500 text-sm">价格</p>
+                                <p class="font-bold text-gray-800 text-xl">¥2,650</p>
+                            </div>
+                            <div>
+                                <button class="px-6 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700">预订</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 价格趋势 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">价格趋势分析</h3>
+                <div class="h-64 bg-gradient-to-r from-gray-50 to-gray-100 rounded-lg flex items-center justify-center">
+                    <div class="text-center">
+                        <i class="fas fa-chart-line text-4xl text-gray-400 mb-4"></i>
+                        <p class="text-gray-600">价格走势图表</p>
+                        <p class="text-sm text-gray-500 mt-2">(实际开发中将显示价格变化趋势图)</p>
+                    </div>
+                </div>
+                <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <p class="text-sm text-gray-600">当前最低价</p>
+                        <p class="text-xl font-bold text-gray-800">¥2,480</p>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-lg">
+                        <p class="text-sm text-gray-600">平均价格</p>
+                        <p class="text-xl font-bold text-gray-800">¥2,780</p>
+                    </div>
+                    <div class="text-center p-4 bg-yellow-50 rounded-lg">
+                        <p class="text-sm text-gray-600">价格波动</p>
+                        <p class="text-xl font-bold text-gray-800">-12%</p>
+                    </div>
+                    <div class="text-center p-4 bg-purple-50 rounded-lg">
+                        <p class="text-sm text-gray-600">最佳预订时间</p>
+                        <p class="text-xl font-bold text-gray-800">提前21天</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 美食发现页面 -->
+        <div id="food-page" class="page-content">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">美食发现</h2>
+                <p class="text-gray-600 mt-2">探索当地美食，从社交媒体发现热门餐厅</p>
+            </div>
+
+            <!-- 城市选择 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">选择城市</h3>
+                        <p class="text-gray-600">查看不同城市的美食推荐</p>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <select class="w-full md:w-64 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option selected>东京, 日本</option>
+                            <option>大阪, 日本</option>
+                            <option>京都, 日本</option>
+                            <option>首尔, 韩国</option>
+                            <option>曼谷, 泰国</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 美食推荐 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- 热门餐厅1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-red-400 to-orange-300 relative">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-red-600 text-white text-xs px-3 py-1 rounded-full">热门</span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <h4 class="text-white font-bold text-xl">寿司大</h4>
+                                    <p class="text-white opacity-90">筑地市场</p>
+                                </div>
+                                <div class="bg-white rounded-full px-3 py-1">
+                                    <span class="text-yellow-500 font-bold">4.8</span>
+                                    <i class="fas fa-star text-yellow-500 ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-2">寿司</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">海鲜</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">筑地市场最受欢迎的寿司店之一，以新鲜的海鲜和实惠的价格闻名。</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-gray-500 text-sm">参考价格</p>
+                                <p class="font-medium text-gray-800">¥3,000-¥5,000</p>
+                            </div>
+                            <button class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 热门餐厅2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-purple-400 to-pink-300 relative">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-purple-600 text-white text-xs px-3 py-1 rounded-full">网红</span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <h4 class="text-white font-bold text-xl">一兰拉面</h4>
+                                    <p class="text-white opacity-90">新宿区</p>
+                                </div>
+                                <div class="bg-white rounded-full px-3 py-1">
+                                    <span class="text-yellow-500 font-bold">4.5</span>
+                                    <i class="fas fa-star text-yellow-500 ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded mr-2">拉面</span>
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">快餐</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">经典的日式拉面连锁店，以其独特的单人隔间用餐体验和美味汤底著称。</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-gray-500 text-sm">参考价格</p>
+                                <p class="font-medium text-gray-800">¥800-¥1,200</p>
+                            </div>
+                            <button class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 热门餐厅3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-r from-green-400 to-teal-300 relative">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-green-600 text-white text-xs px-3 py-1 rounded-full">传统</span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <h4 class="text-white font-bold text-xl">蟹道乐</h4>
+                                    <p class="text-white opacity-90">道顿堀</p>
+                                </div>
+                                <div class="bg-white rounded-full px-3 py-1">
+                                    <span class="text-yellow-500 font-bold">4.6</span>
+                                    <i class="fas fa-star text-yellow-500 ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded mr-2">螃蟹</span>
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">日料</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">以螃蟹料理闻名的餐厅，提供多种烹饪方式的螃蟹菜品，从刺身到火锅应有尽有。</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-gray-500 text-sm">参考价格</p>
+                                <p class="font-medium text-gray-800">¥5,000-¥10,000</p>
+                            </div>
+                            <button class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 社交媒体内容 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">来自社交媒体的推荐</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 小红书内容 -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <div class="w-8 h-8 bg-gradient-to-r from-red-400 to-pink-300 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-heart text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-800">小红书用户</p>
+                                <p class="text-xs text-gray-500">@美食探索家</p>
+                            </div>
+                            <div class="ml-auto text-gray-500 text-sm">2天前</div>
+                        </div>
+                        <p class="text-gray-700 mb-3">"东京必吃的5家寿司店！尤其是这家'寿司大'，排队两小时也值了！"</p>
+                        <div class="flex space-x-2">
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">#东京美食</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">#寿司推荐</span>
+                        </div>
+                    </div>
+
+                    <!-- 抖音内容 -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center mb-3">
+                            <div class="w-8 h-8 bg-gradient-to-r from-blue-400 to-purple-300 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-music text-white text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-800">抖音用户</p>
+                                <p class="text-xs text-gray-500">@旅行美食家</p>
+                            </div>
+                            <div class="ml-auto text-gray-500 text-sm">3天前</div>
+                        </div>
+                        <p class="text-gray-700 mb-3">"打卡东京网红拉面店！这个汤底真的太绝了，强烈推荐！"</p>
+                        <div class="flex space-x-2">
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">#东京拉面</span>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">#美食探店</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 个人中心页面 -->
+        <div id="profile-page" class="page-content">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">个人中心</h2>
+                <p class="text-gray-600 mt-2">管理你的个人资料和旅行记录</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- 左侧：个人资料 -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">个人资料</h3>
+
+                        <div class="flex items-center mb-8">
+                            <div class="w-24 h-24 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full flex items-center justify-center mr-6">
+                                <span class="text-white text-3xl font-bold">我</span>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-bold text-gray-800 mb-1">旅行者</h4>
+                                <p class="text-gray-600 mb-3">注册于 2023年10月</p>
+                                <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50">更换头像</button>
+                            </div>
+                        </div>
+
+                        <form class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">姓名</label>
+                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg" value="旅行者">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">电子邮箱</label>
+                                    <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg" value="traveler@example.com">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">所在地</label>
+                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg" value="上海, 中国">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">旅行偏好</label>
+                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg" value="美食, 文化, 摄影">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">个人简介</label>
+                                <textarea class="w-full px-4 py-3 border border-gray-300 rounded-lg h-32">热爱旅行和美食的探索者，喜欢用相机记录旅途中的美好瞬间。已经去过12个国家，目标是走遍全世界！</textarea>
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button class="px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700">保存更改</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 右侧：账户设置 -->
+                <div>
+                    <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">账户设置</h3>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800">邮箱通知</p>
+                                    <p class="text-sm text-gray-600">接收旅行提醒和推荐</p>
+                                </div>
+                                <div class="relative">
+                                    <input type="checkbox" class="sr-only" checked>
+                                    <div class="block w-12 h-6 bg-blue-600 rounded-full"></div>
+                                    <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800">隐私保护</p>
+                                    <p class="text-sm text-gray-600">隐藏个人旅行记录</p>
+                                </div>
+                                <div class="relative">
+                                    <input type="checkbox" class="sr-only">
+                                    <div class="block w-12 h-6 bg-gray-300 rounded-full"></div>
+                                    <div class="dot absolute left-7 top-1 bg-white w-4 h-4 rounded-full transition"></div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <button class="w-full text-left px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg">
+                                <i class="fas fa-trash-alt mr-3"></i>
+                                删除账户
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">数据统计</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">旅行总天数</span>
+                                <span class="font-medium text-gray-800">127天</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">上传照片</span>
+                                <span class="font-medium text-gray-800">1,248张</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">创建行程</span>
+                                <span class="font-medium text-gray-800">18个</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">美食评价</span>
+                                <span class="font-medium text-gray-800">47条</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 设置页面 -->
+        <div id="settings-page" class="page-content">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">设置</h2>
+                <p class="text-gray-600 mt-2">自定义你的应用体验</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="space-y-8">
+                    <!-- 应用设置 -->
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">应用设置</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800">深色模式</p>
+                                    <p class="text-sm text-gray-600">启用深色主题</p>
+                                </div>
+                                <div class="relative">
+                                    <input type="checkbox" class="sr-only">
+                                    <div class="block w-12 h-6 bg-gray-300 rounded-full"></div>
+                                    <div class="dot absolute left-7 top-1 bg-white w-4 h-4 rounded-full transition"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800">地图显示模式</p>
+                                    <p class="text-sm text-gray-600">选择默认地图样式</p>
+                                </div>
+                                <select class="w-48 px-4 py-2 border border-gray-300 rounded-lg">
+                                    <option selected>标准地图</option>
+                                    <option>卫星地图</option>
+                                    <option>地形地图</option>
+                                </select>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800">默认货币</p>
+                                    <p class="text-sm text-gray-600">价格显示的货币单位</p>
+                                </div>
+                                <select class="w-48 px-4 py-2 border border-gray-300 rounded-lg">
+                                    <option selected>人民币 (CNY)</option>
+                                    <option>美元 (USD)</option>
+                                    <option>欧元 (EUR)</option>
+                                    <option>日元 (JPY)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- 通知设置 -->
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">通知设置</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800">价格提醒</p>
+                                    <p class="text-sm text-gray-600">关注航班/酒店的价格变动</p>
+                                </div>
+                                <div class="relative">
+                                    <input type="checkbox" class="sr-only" checked>
+                                    <div class="block w-12 h-6 bg-blue-600 rounded-full"></div>
+                                    <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800">旅行提醒</p>
+                                    <p class="text-sm text-gray-600">出发前的重要提醒</p>
+                                </div>
+                                <div class="relative">
+                                    <input type="checkbox" class="sr-only" checked>
+                                    <div class="block w-12 h-6 bg-blue-600 rounded-full"></div>
+                                    <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-800">美食推荐</p>
+                                    <p class="text-sm text-gray-600">新餐厅和美食推荐</p>
+                                </div>
+                                <div class="relative">
+                                    <input type="checkbox" class="sr-only" checked>
+                                    <div class="block w-12 h-6 bg-blue-600 rounded-full"></div>
+                                    <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- 数据管理 -->
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">数据管理</h3>
+                        <div class="space-y-4">
+                            <button class="w-full text-left px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50">
+                                <i class="fas fa-download mr-3 text-blue-600"></i>
+                                <span>导出所有数据</span>
+                            </button>
+
+                            <button class="w-full text-left px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50">
+                                <i class="fas fa-trash mr-3 text-red-600"></i>
+                                <span>清除缓存</span>
+                            </button>
+
+                            <button class="w-full text-left px-4 py-3 border border-red-300 text-red-600 rounded-lg hover:bg-red-50">
+                                <i class="fas fa-exclamation-triangle mr-3"></i>
+                                <span>删除所有旅行记录</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-globe-americas text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">世界这本书</h3>
+                            <p class="text-xs text-gray-400">你翻到了第几页</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">记录旅行足迹，规划未来旅程，发现世界美食。</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">功能</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white">旅行记录</a></li>
+                        <li><a href="#" class="hover:text-white">世界地图</a></li>
+                        <li><a href="#" class="hover:text-white">AI行程规划</a></li>
+                        <li><a href="#" class="hover:text-white">票务比价</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">资源</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white">帮助中心</a></li>
+                        <li><a href="#" class="hover:text-white">使用教程</a></li>
+                        <li><a href="#" class="hover:text-white">常见问题</a></li>
+                        <li><a href="#" class="hover:text-white">联系我们</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">关注我们</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-pink-600">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-500">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 text-sm">订阅我们的新闻通讯</p>
+                </div>
+            </div>
+
+            <hr class="my-8 border-gray-700">
+
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">© 2024 世界这本书. 保留所有权利.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 text-sm hover:text-white">隐私政策</a>
+                    <a href="#" class="text-gray-400 text-sm hover:text-white">服务条款</a>
+                    <a href="#" class="text-gray-400 text-sm hover:text-white">Cookie政策</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>

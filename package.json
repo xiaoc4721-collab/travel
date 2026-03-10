@@ -1,0 +1,16 @@
+{
+  "name": "travel-record-app",
+  "version": "1.0.0",
+  "description": "旅行记录APP - 世界这本书你翻到了第几页",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "npx serve . --port=3000",
+    "simple": "npx http-server . -p 3000",
+    "python": "python -m http.server 8000",
+    "python3": "python3 -m http.server 8000"
+  },
+  "keywords": ["travel", "diary", "map", "planning", "food"],
+  "author": "",
+  "license": "MIT"
+}

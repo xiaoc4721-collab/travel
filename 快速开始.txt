@@ -1,0 +1,24 @@
+=== 旅行记录APP - 快速开始 ===
+
+【最简方法】
+1. 找到 "index.html" 文件
+2. 双击用浏览器打开
+
+【本地运行（推荐）】
+Windows用户：双击 "start.bat"
+Mac/Linux用户：打开终端，执行 "./start.sh"
+
+【手动启动服务器】
+打开终端，执行以下命令：
+cd /Users/cuiyu/旅行APP
+npm install  # 仅需一次
+npm start    # 启动服务器
+然后在浏览器访问: http://localhost:3000
+
+【部署到网络】
+推荐使用 Vercel：
+1. 访问 vercel.com 注册账号
+2. 将整个文件夹拖到Vercel部署界面
+3. 获得可分享的永久链接
+
+有问题请查看 README.md 文件
